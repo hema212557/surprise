@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Night Kiss</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  height:100vh;
+  background:linear-gradient(to top,#020111,#0c1445,#18206f);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* STARS */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.2}
+  to{opacity:1}
+}
+
+/* MOON */
+.moon{
+  position:absolute;
+  width:200px;
+  height:200px;
+  background:radial-gradient(circle,#fff,#ddd 60%,transparent 70%);
+  border-radius:50%;
+  top:10%;
+  box-shadow:0 0 60px rgba(255,255,255,0.8);
+}
+
+/* FOG */
+.fog{
+  position:absolute;
+  bottom:0;
+  width:200%;
+  height:200px;
+  background:linear-gradient(to top,rgba(255,255,255,0.1),transparent);
+  animation:fogmove 15s linear infinite;
+}
+@keyframes fogmove{
+  from{transform:translateX(-20%)}
+  to{transform:translateX(0%)}
+}
+
+/* COUPLE */
+.scene{
+  position:relative;
+  width:400px;
+  height:500px;
+  transition:1s;
+}
+
+.person{
+  position:absolute;
+  bottom:0;
+  width:80px;
+  height:220px;
+  background:black;
+  border-radius:40px 40px 10px 10px;
+}
+
+.boy{
+  left:200px;
+}
+
+.girl{
+  left:0;
+  animation:run 3s forwards;
+}
+
+@keyframes run{
+  0%{left:-100px}
+  100%{left:120px}
+}
+
+/* KISS LEAN */
+.kiss .boy{
+  transform:translateX(-30px) rotate(-5deg);
+  transition:1.5s;
+}
+.kiss .girl{
+  transform:translateX(30px) rotate(5deg);
+  transition:1.5s;
+}
+
+/* HEART PARTICLES */
+.heart{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:red;
+  transform:rotate(45deg);
+  animation:float 3s ease-out forwards;
+}
+.heart:before,
+.heart:after{
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:red;
+  border-radius:50%;
+}
+.heart:before{top:-5px;left:0}
+.heart:after{left:-5px;top:0}
+
+@keyframes float{
+  from{opacity:1;transform:translateY(0) rotate(45deg)}
+  to{opacity:0;transform:translateY(-150px) rotate(45deg)}
+}
+
+/* TEXT */
+.message{
+  position:absolute;
+  bottom:40px;
+  width:100%;
+  text-align:center;
+  font-size:22px;
+  color:#ffccff;
+  font-family:'Brush Script MT',cursive;
+  text-shadow:0 0 10px #ff66cc;
+  opacity:0;
+  transition:2s;
+}
+
+.showText{
+  opacity:1;
+}
+
+/* BUTTON */
+button{
+  position:absolute;
+  top:20px;
+  padding:10px 20px;
+  background:#ff4da6;
+  border:none;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="fog"></div>
+
+<div class="scene" id="scene">
+  <div class="person boy"></div>
+  <div class="person girl"></div>
+</div>
+
+<div class="message" id="msg">
+namma first kiss iyabugam eruka veeru maa kovil la na un kanathula mutham kuduthanae adhu enaku rmba sple d thangoo andha day vah ena la marakamudiyadhu d thangoo en na anaiku dha ne sonna ooruku porenu andha day kapro enu na una pakala d thangoo 2 years aagapogudhu veeru kutty wait pandren d ne sekiro vandhu enaya erukama pudichu mutham kudu d maa… 💞
+</div>
+
+<button onclick="startKiss()">Tap for kiss 💋</button>
+
+<script>
+/* CREATE STARS */
+for(let i=0;i<100;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  document.body.appendChild(star);
+}
+
+function startKiss(){
+  document.getElementById("scene").classList.add("kiss");
+  document.getElementById("msg").classList.add("showText");
+
+  /* HEART BURST */
+  for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=200+"px";
+    heart.style.bottom=250+"px";
+    heart.style.animationDelay=(Math.random()*1)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
